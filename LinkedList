@@ -1,0 +1,175 @@
+#include <stdio.h>
+#include <stdlib.h>
+struct Node{
+    int data;
+    struct Node*next;
+};
+struct Node*start=NULL;
+void beginsert(){
+    int item;
+    struct Node*ptr;
+    ptr=(struct Node *)malloc(sizeof(struct Node));
+    if(ptr==NULL){
+        printf("memorry overflow \n");
+        return;
+    }
+    printf("Enter the value to insert at beginning:");
+    scanf("%d",&item);
+    ptr->data=item;
+    ptr->next=start;
+    start=ptr;
+    printf("Node inserted at the beginning.\n");
+}
+void display(){
+    struct Node*temp=start;
+    if(start==NULL){
+        printf("list is empty\n");
+        return;
+    }
+    printf("linked list:");
+    while(temp!=NULL){
+        printf("%d->",temp->data);
+        temp=temp->next;
+    
+    }
+    printf("NULL\n");
+}
+void lastinsert(){
+    int item;
+    struct Node *ptr;
+    ptr=(struct Node *)malloc(sizeof(struct Node));
+    if(ptr==NULL){
+        printf("memory overflow \n");
+        return;
+    }
+    printf("ener value to insert at end:");
+    scanf("%d",&item);
+    ptr->data=item;
+    ptr->next=NULL;
+    
+    if(start==NULL){
+        start=ptr;
+    }else{
+        struct Node *temp;
+    temp=start;
+     while(temp->next!=NULL)
+       temp=temp->next;
+      temp->next=ptr;
+    }
+    printf("Node inserted at end \n");
+}
+ void begdelete(){
+    if(start==NULL){
+        printf("List is empty.");
+        return;
+    }
+    struct Node *temp=start;
+    start=start->next;
+    free(temp);
+     printf("deleted at first:");
+}
+void lastdelete(){
+     if(start==NULL){
+        printf("List is empty.");
+        return;
+    }
+    struct Node *temp=start;
+    struct Node *temp1;
+    while(temp->next!=NULL){
+        temp1=temp;
+        temp=temp->next;
+    }
+    temp1->next=NULL;
+    free(temp);
+    printf("deleted at last.\n");
+}
+void randominsert(int k,struct node*ptr){
+    int item,pos;
+    printf("enter value to insert:");
+    scanf("%d",&item);
+    printf("enter position:");
+    scanf("%d",&pos);
+    struct Node *ptr;
+    ptr=(struct Node *)malloc(sizeof(struct Node));
+    ptr->data=item;
+    if(pos==1){
+       ptr->next=start
+       start=ptr;
+    }
+    else{
+        struct Node *temp=start;
+        for(int i=0;i<pos-1 &&temp!=NULL;i++){
+            temp=temp->next;
+        }
+        if(temp==NULL){
+            printf("position out of bounds\n");
+            free(ptr);
+        }
+        else{
+            ptr->next=temp->next;
+            temp->next=ptr;
+        }
+    }
+    printf("inserted at random:");
+}
+void randomdelete(){
+    int pos;
+    printf("enter position to delete:");
+    scanf("%d",&pos);
+    struct Node *temp=start;
+    struct Node *temp1;
+    for(int i=0;i<pos&&temp!=NULL;i++){
+        temp1=temp;
+        temp=temp->next;
+    }
+}
+
+int main() {
+    int choice;
+    while (1){
+        printf("linklist operations:\n");
+        printf("1 insert_beg\n");
+        printf("2 insert_last\n");
+        printf("3 insert random \n");
+        printf("4 deleat_beg \n");
+        printf("5 deleat_last \n");
+        printf("6 deleat_ramdom \n");
+        printf("7 display \n");
+        printf("8 search \n");
+        printf("9 exit \n");
+        printf("enter your choice:");
+        scanf("%d",&choice);
+        switch(choice){
+            case 1:
+             beginsert();
+             break;
+            case 2:
+             lastinsert();
+             break;
+            case 3:
+             randominsert(k,*ptr);
+             break;
+            case 4:
+             begdelete();
+            break;
+            case 5:
+             lastdelete();
+              break;
+            case 6:
+            //randomdelete();
+            break;
+            case 7:
+            display();
+            break;
+            case 8:
+           // search();
+            break;
+            case 9:
+           // exit();
+           default:
+           printf("Invalid choice,try again!\n");
+        }
+    }
+
+    return 0;
+}
